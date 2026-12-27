@@ -1,0 +1,3 @@
+/* Le robot joue chaque mission : quand chaque but est-il atteint ? node tests/missions.js */
+const { joue, R, D } = require('./robot.js');
+for (const m of D.MISSIONS) { const v = {}; let fait = 0; joue(40, Object.assign({ mission: m.id }, m.o), { suit(e) { if (e.m === 1 && m.avant) m.avant(R, e); m.but.forEach((b, i) => { if (v[i] == null && b[1](e)) v[i] = +(e.m / 12).toFixed(1); }); if (!fait && m.but.every((b) => b[1](e))) fait = +(e.m / 12).toFixed(1); } }); console.log(m.n, '| gagnée an', fait || 'JAMAIS', '|', m.but.map((b, i) => b[0] + ' : ' + (v[i] == null ? '—' : v[i])).join(' ; '), '| fini', R.E.fini, 'pop', R.E.pop); }

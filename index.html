@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aigle</title>
+<meta name="description" content="Bâtis une cité grecque sous l’œil des dieux.">
+<meta name="theme-color" content="#09121c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aigle">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>window.APP_VERSION = '1.0.0';</script>
+<script>
+/* Pas de zoom de page au double appui ni au pincement (la carte a le sien). */
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+document.addEventListener('dblclick', function (e) { e.preventDefault(); });
+</script>
+</head>
+<body>
+<canvas id="carte"></canvas>
+<div id="haut" hidden><button id="stats" aria-label="État de la cité"></button><div id="temps"><button id="date" aria-label="Pause"></button><button id="vite" aria-label="Vitesse"></button></div></div>
+<button id="but" hidden></button>
+<div id="alerte" hidden></div>
+<div id="outil" hidden></div>
+<div id="bas" hidden></div>
+<div id="bandeaux"></div>
+<div id="panneau" hidden></div>
+<div id="fiche" hidden></div>
+<div id="modale" hidden></div>
+<div id="titre"></div>
+<script src="js/atlas.js"></script>
+<script src="js/regles.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/rendu.js"></script>
+<script src="js/icones.js"></script>
+<script src="js/son.js"></script>
+<script src="js/panneaux.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
