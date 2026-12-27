@@ -28,6 +28,11 @@ def joue(b, nom, w, h, d):
     tap('[data-a=defait]'); assert ev('Regles.E.r.length') == n, 'défaire'; ev(f"Regles.bati('route',Regles.trace({f[0]+3},{f[1]+3},{f[0]+3},{f[1]+11}).concat(Regles.trace({f[0]-1},{f[1]+3},{f[0]-1},{f[1]+9})))"); tap('[data-a=lache]')
     # pincement et glissement
     z = ev('Rendu.zoom'); m = [w/2, h/2]; T('touchStart', [[m[0]-30, m[1]], [m[0]+30, m[1]]]); T('touchMove', [[m[0]-50, m[1]], [m[0]+50, m[1]]]); T('touchEnd', []); assert ev('Rendu.zoom') > z * 1.3, 'pincement'; ev(f'Rendu.zoom={z}'); assert ev('visualViewport.scale') == 1
+    # bâtiment glissé au doigt, loin du doigt, sans bouger la carte ; puis défilement au bord
+    tap('#bas [data-k=batir]'); tap('#panneau [data-a=onglet][data-k=cite]'); tap('#panneau [data-a=outil][data-k=agora]'); g.wait_for_timeout(100); a0 = ev('[App.fant.x,App.fant.y]'); e0 = ev('Rendu.ecran(10,10)'); zz = ev('Rendu.zoom'); q = [w*.5, h*.5]
+    T('touchStart', [q]); [T('touchMove', [[q[0] + 64*zz*i/6, q[1] + 32*zz*i/6]]) or g.wait_for_timeout(16) for i in range(1, 7)]; g.wait_for_timeout(50); assert ev('[App.fant.x,App.fant.y]') == [a0[0]+2, a0[1]], ('glisser', a0, ev('App.fant')); assert ev('Rendu.ecran(10,10)') == e0, 'la carte a bougé'; shot('glisser')
+    n = ev('Regles.E.b.length'); T('touchEnd', []); g.wait_for_timeout(60); assert ev('Regles.E.b.length') == n and ev('[App.fant.x,App.fant.y]') == [a0[0]+2, a0[1]], 'relâcher'
+    T('touchStart', [q]); [T('touchMove', [[q[0] + w*.48*i/6, q[1]]]) or g.wait_for_timeout(16) for i in range(1, 7)]; g.wait_for_timeout(700); T('touchEnd', []); assert ev('Rendu.ecran(10,10)')[0] < e0[0] - 40, 'défilement'; tap('[data-a=lache]'); ev('Rendu.centre(Regles.E.b[0].x+1,Regles.E.b[0].y+1)')
     for k in ('maison', 'maison', 'maison', 'maison', 'fontaine', 'agora', 'maison', 'maison', 'ferme', 'veille', 'autel', 'ferme'): bati(k)
     shot('hameau'); q = ev("(()=>{const b=Regles.E.b.find(b=>b.k==='maison');return [b.x+.5,b.y+.5]})()"); X = carte(*q); g.touchscreen.tap(X[0], X[1] - 8); g.wait_for_timeout(150); assert g.locator('#fiche:visible').count(), 'fiche maison'; shot('fiche'); tap('#fiche [data-a=fermeFiche]')
     ev('window.VITESSE=12')

@@ -27,6 +27,10 @@ Le hasard vient de `E.g` : une partie rechargée continue à l’identique.
 
 Sauvegardes : `aigle:v1:index` (liste), `aigle:v1:p:<id>` (parties), `aigle:v1:profil` (missions faites), `aigle:v1:son`.
 
+## Gestes
+
+Dans `app.js`. Rien en main : un doigt = la carte. Outil en main : un doigt = l'outil (tracé, ou bâtiment qui glisse : `glisse`, `defile`), deux doigts = la carte.
+
 ## Services
 
 Un service (eau, agora, guet, dieux, médecins, culture) s’étend le long des routes jusqu’à `p` cases (`nappe`). Les figurants sont décoratifs ; les porteurs sont réels.

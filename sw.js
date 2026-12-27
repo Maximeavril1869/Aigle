@@ -1,5 +1,5 @@
 /* Service worker Aigle : précache + stale-while-revalidate. */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = 'aigle-' + VERSION;
 /*LISTE*/const ASSETS = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/atlas.js', 'js/donnees.js', 'js/icones.js', 'js/panneaux.js', 'js/regles.js', 'js/rendu.js', 'js/son.js', 'img/cite.webp', 'img/gens.webp', 'img/ombres.webp', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];/*FIN*/
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });

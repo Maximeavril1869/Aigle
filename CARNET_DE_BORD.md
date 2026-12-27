@@ -1,6 +1,10 @@
 # Carnet de bord d’Aigle
 
-Version en ligne : **1.0.0**
+Version en ligne : **1.1.0**
+
+## 27/12/2026 — 1.1.0 : bâtiment glissé au doigt
+
+Demande de Maxime, pour plus de précision. Bâtiment en main : un doigt glissé n'importe où le déplace case par case, en gardant l'écart (le doigt ne le cache pas) et sans aimant ; relâcher ne bâtit pas, « Bâtir » confirme. Toucher la carte garde l'aimant. La carte bouge alors à deux doigts, et défile seule quand le bâtiment approche du bord.
 
 ## 27/12/2026 — 1.0.0 : première version jouable
 

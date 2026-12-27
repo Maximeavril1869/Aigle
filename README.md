@@ -6,7 +6,7 @@ Application web installable (iPhone, iPad), entièrement locale, sans compte ni 
 
 - **Missions** : six, la première sert d’apprentissage.
 - **Cité libre, sans fin** : carte neuve à chaque partie (côte, golfe ou île), crises, augures, colonies.
-- Un doigt déplace la carte, deux doigts zooment. On trace routes et remparts en glissant ; un bâtiment se place en touchant la carte, puis « Bâtir ».
+- Un doigt déplace la carte, deux doigts zooment. On trace routes et remparts en glissant ; un bâtiment en main suit le doigt case par case, puis « Bâtir ».
 
 Installer : ouvrir l’adresse dans Safari, Partager, « Sur l’écran d’accueil ».
 
